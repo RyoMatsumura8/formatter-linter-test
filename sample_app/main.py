@@ -1,16 +1,14 @@
-"""Sample app for Ruff format CI demo."""
-
-import json
+"""Sample app for Ruff CI demo."""
 
 
 def greet(name: str) -> str:
     """Return a greeting message."""
-    unused = 1
     return f"Hello, {name}!"
 
 
 def add(a: int, b: int) -> int:
-  return a+b
+    """Add two integers."""
+    return a+b
 
 
 if __name__ == "__main__":
