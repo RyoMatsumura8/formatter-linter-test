@@ -1,0 +1,32 @@
+name: Lint
+
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: reviewdog/action-setup@v1
+      - uses: snok/install-poetry@v1
+      - run: poetry install --only dev
+
+      - name: Ruff Lint
+        run: |
+          poetry run ruff check --output-format=concise . 2>&1 \
+            | reviewdog -efm="%f:%l:%c: %m" -name="ruff" \
+                -reporter=github-pr-review -level=warning -fail-level=none
+        env:
+          REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Ruff Format
+        run: |
+          poetry run ruff format --check . 2>&1 \
+            | reviewdog -efm="Would reformat: %f" -name="ruff-format" \
+                -reporter=github-pr-review -level=warning -fail-level=none
+        env:
+          REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}

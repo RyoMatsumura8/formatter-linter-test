@@ -1,0 +1,42 @@
+[tool.poetry]
+name = "sample-app"
+version = "0.1.0"
+description = "Minimal sample for Ruff + reviewdog CI"
+authors = ["dev"]
+readme = "README.md"
+packages = [{ include = "sample_app" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.9.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 99
+indent-width = 4
+
+[tool.ruff.lint]
+select = [
+  "E",  # pycodestyle  PEP8エラー
+  "F",  # Pyflakes     未使用変数・未使用import・未定義変数
+  "I",  # isort        import順
+]
+fixable = ["ALL"]
+unfixable = [
+  "F401",  # 未使用import（自動削除だと気づけないため手動対応）
+  "F841",  # 未使用変数（同上）
+]
+
+[tool.ruff.lint.isort]
+known-third-party = ["awsglue", "pyspark", "boto3"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+line-ending = "auto"

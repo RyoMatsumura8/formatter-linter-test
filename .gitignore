@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+*.egg-info/
+.poetry/
+.ruff_cache/
+.terraform/
+*.tfstate*
