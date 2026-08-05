@@ -1,3 +1,6 @@
+# Lint チェック
+# - Python: Ruff の指摘を PR 行コメントで投稿
+# - Terraform: TFLint の指摘を PR 行コメントで投稿
 name: Lint
 
 on: pull_request
@@ -11,23 +14,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - uses: reviewdog/action-setup@v1
       - uses: snok/install-poetry@v1
       - run: poetry install --only dev
 
+      # ruff check の結果を reviewdog 経由で PR 行コメントにする
       - name: Ruff Lint
         run: |
           poetry run ruff check --output-format=concise . 2>&1 \
-            | reviewdog -efm="%f:%l:%c: %m" -name="ruff" \
-                -reporter=github-pr-review -level=warning -fail-level=none
+            | reviewdog -efm="%f:%l:%c: %m" -name="ruff-lint" \
+                -reporter=github-pr-review -filter-mode=file \
+                -level=warning -fail-level=none
         env:
           REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Ruff Format
-        run: poetry run ruff format .
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-      - name: Suggest format fixes
-        uses: reviewdog/action-suggester@v1
+      # TFLint の結果を reviewdog 経由で PR 行コメントにする
+      - name: TFLint
+        uses: reviewdog/action-tflint@v1
         with:
-          tool_name: ruff-format
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          reporter: github-pr-review
+          filter_mode: file
           level: warning
+          fail_level: none
+          tflint_init: true
+          working_directory: terraform

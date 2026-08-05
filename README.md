@@ -1,6 +1,6 @@
 # sample-app
 
-Ruff + reviewdog の CI 確認用サンプルです。
+Ruff / TFLint + reviewdog の CI 確認用サンプルです。
 
 ## セットアップ
 
@@ -8,14 +8,28 @@ Ruff + reviewdog の CI 確認用サンプルです。
 poetry install --only dev
 ```
 
-## ローカルで Lint / Format 確認
+Cursor / VS Code では拡張機能 **Ruff** の利用を推奨します。
+
+## ローカル確認
 
 ```bash
+# Python
 poetry run ruff check .
 poetry run ruff format --check .
+
+# Terraform
+tflint --chdir=terraform --init
+tflint --chdir=terraform
+terraform fmt -check -recursive
 ```
 
-`sample_app/main.py` には意図的な違反が入っています。PR を開けると:
+## CI（pull_request）
 
-- **Ruff Lint** … 行コメントで指摘
-- **Ruff Format** … 差分が suggestion として付き、Commit suggestion で適用できる
+| Workflow | 内容 |
+|---|---|
+| `lint.yml` | Ruff / TFLint の指摘を PR 行コメントで投稿（fail しない） |
+| `format.yml` | Ruff format / `terraform fmt` の差分を suggestion で投稿 |
+
+意図的な違反:
+- `sample_app/main.py` … Python Lint / Format
+- `terraform/main.tf` … TFLint / fmt（設定は `terraform/.tflint.hcl`）
