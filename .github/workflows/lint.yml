@@ -1,3 +1,5 @@
+# Ruff Lint チェック
+# PR 上で指摘を行コメントとして投稿する
 name: Lint
 
 on: pull_request
@@ -18,6 +20,7 @@ jobs:
       - uses: snok/install-poetry@v1
       - run: poetry install --only dev
 
+      # ruff check の結果を reviewdog 経由で PR 行コメントにする
       - name: Ruff Lint
         run: |
           poetry run ruff check --output-format=concise . 2>&1 \
