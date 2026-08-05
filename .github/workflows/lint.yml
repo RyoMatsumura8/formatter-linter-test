@@ -11,23 +11,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - uses: reviewdog/action-setup@v1
       - uses: snok/install-poetry@v1
       - run: poetry install --only dev
 
-      # 人が判断すべき指摘だけコメント（unfixable）
-      - name: Ruff Lint (manual review)
+      # 自動修正できない指摘のみ行コメント（元ファイルの行番号で出す）
+      - name: Ruff Lint (non-fixable)
         run: |
-          poetry run ruff check --select F401,F841 --output-format=concise . 2>&1 \
+          poetry run ruff check --output-format=json . \
+            | jq -r '
+                .[]
+                | select(.fix == null or .fix.applicability == "unsafe")
+                | "\(.filename):\(.location.row):\(.location.column): \(.code) \(.message)"
+              ' \
             | reviewdog -efm="%f:%l:%c: %m" -name="ruff" \
                 -reporter=github-pr-review -level=warning -fail-level=none
         env:
           REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # 自動修正できる Lint + Format を適用し、suggestion として出す
+      # 自動修正できる Lint + Format → suggestion
       - name: Apply Ruff auto-fixes
         run: |
-          poetry run ruff check --fix .
+          poetry run ruff check --fix --exit-zero .
           poetry run ruff format .
 
       - name: Suggest auto-fixes
