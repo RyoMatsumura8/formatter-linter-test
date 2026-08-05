@@ -21,7 +21,7 @@ jobs:
       - name: Ruff Lint
         run: |
           poetry run ruff check --output-format=concise . 2>&1 \
-            | reviewdog -efm="%f:%l:%c: %m" -name="ruff" \
+            | reviewdog -efm="%f:%l:%c: %m" -name="ruff-lint" \
                 -reporter=github-pr-review -filter-mode=file \
                 -level=warning -fail-level=none
         env:
