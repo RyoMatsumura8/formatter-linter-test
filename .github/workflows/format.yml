@@ -1,0 +1,30 @@
+# Ruff Format チェック
+# PR 上で format 差分を suggestionとして投稿する
+name: Format
+
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: snok/install-poetry@v1
+      - run: poetry install --only dev
+
+      - name: Ruff Format
+        run: poetry run ruff format .
+
+      # 整形差分を PR の suggestion として出す
+      - name: Suggest format fixes
+        uses: reviewdog/action-suggester@v1
+        with:
+          tool_name: ruff-format
+          level: warning
