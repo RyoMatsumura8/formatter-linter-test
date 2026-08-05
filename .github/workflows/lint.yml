@@ -22,13 +22,14 @@ jobs:
       - name: Ruff Lint (non-fixable)
         run: |
           poetry run ruff check --output-format=json . \
-            | jq -r '
+            | jq -r --arg root "$GITHUB_WORKSPACE/" '
                 .[]
                 | select(.fix == null or .fix.applicability == "unsafe")
-                | "\(.filename):\(.location.row):\(.location.column): \(.code) \(.message)"
+                | "\(.filename | sub($root; "")):\(.location.row):\(.location.column): \(.code) \(.message)"
               ' \
             | reviewdog -efm="%f:%l:%c: %m" -name="ruff" \
-                -reporter=github-pr-review -level=warning -fail-level=none
+                -reporter=github-pr-review -filter-mode=nofilter \
+                -level=warning -fail-level=none
         env:
           REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
