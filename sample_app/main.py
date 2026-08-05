@@ -1,21 +1,16 @@
-# 意図的な違反あり（CI の reviewdog 確認用）
-import sys
-import os
-from typing import List
-
-import json
+"""Sample app for Ruff CI demo."""
 
 
-def greet(name: str)->str:
-    unused = 1  # F841: 未使用変数
-    message = f"Hello, {name}!"
-    return message
+def greet(name: str) -> str:
+    """Return a greeting message."""
+    return f"Hello, {name}!"
 
 
-def add(a,b):
+def add(a: int, b: int) -> int:
+    """Add two integers."""
     return a+b
 
 
 if __name__ == "__main__":
-    print(greet("world"))
+    print( greet("world") )
     print(add(1, 2))

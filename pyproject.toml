@@ -7,36 +7,48 @@ readme = "README.md"
 packages = [{ include = "sample_app" }]
 
 [tool.poetry.dependencies]
-python = "^3.11"
+python = "^3.12"
 
 [tool.poetry.group.dev.dependencies]
 ruff = "^0.9.0"
+mypy = "^1.14.0"
+pre-commit = "^4.0.0"
 
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.ruff]
+exclude = [".git", ".mypy_cache", ".ruff_cache", ".venv", "venv"]
 line-length = 99
 indent-width = 4
+target-version = "py312"
 
 [tool.ruff.lint]
 select = [
-  "E",  # pycodestyle  PEP8エラー
-  "F",  # Pyflakes     未使用変数・未使用import・未定義変数
-  "I",  # isort        import順
+  "E",   # pycodestyle (`E`)
+  "F",   # Pyflakes (`F`)
+  "I",   # isort (`I`)
+  "ANN", # flake8-annotations (`ANN`)
+  "PLW", # Warning (`PLW`)
+  "UP",  # pyupgrade (`UP`)
+  "A",   # flake8-builtins (`A`)
+  "N",   # pep8-naming (`N`)
+  "D",   # pydocstyle (`D`)
+  "S",   # flake8-bandit (`S`)
 ]
 fixable = ["ALL"]
-unfixable = [
-  "F401",  # 未使用import（自動削除だと気づけないため手動対応）
-  "F841",  # 未使用変数（同上）
-]
 
-[tool.ruff.lint.isort]
-known-third-party = ["awsglue", "pyspark", "boto3"]
+[tool.ruff.lint.pydocstyle]
+convention = "google"
 
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
 docstring-code-format = true
 line-ending = "auto"
+
+[tool.mypy]
+python_version = "3.12"
+color_output = true
+ignore_missing_imports = true
