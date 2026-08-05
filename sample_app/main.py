@@ -1,8 +1,11 @@
 """Sample app for Ruff CI demo."""
 
+import json
+
 
 def greet(name: str) -> str:
     """Return a greeting message."""
+    unused = 1
     return f"Hello, {name}!"
 
 
