@@ -1,11 +1,11 @@
-"""Sample app for Ruff CI demo."""
+"""Sample app for Ruff format CI demo."""
 
 import json
 
 
 def greet(name: str) -> str:
     """Return a greeting message."""
-    unused = 1  # F841: 未使用変数（コメント確認用）
+    unused = 1
     return f"Hello, {name}!"
 
 

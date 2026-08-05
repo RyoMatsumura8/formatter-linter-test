@@ -1,6 +1,6 @@
 # sample-app
 
-Ruff + reviewdog の CI 確認用サンプルです。
+Ruff format + reviewdog の CI 確認用サンプルです。
 
 ## セットアップ
 
@@ -8,14 +8,14 @@ Ruff + reviewdog の CI 確認用サンプルです。
 poetry install --only dev
 ```
 
-## ローカルで Lint / Format 確認
+## ローカル確認
 
 ```bash
-poetry run ruff check .
+# Format（CI 対象）
 poetry run ruff format --check .
+
+# Lint（ローカル任意。CI には含めない）
+poetry run ruff check .
 ```
 
-`sample_app/main.py` には意図的な違反が入っています。PR を開けると:
-
-- **Ruff Lint** … 行コメントで指摘
-- **Ruff Format** … 差分が suggestion として付き、Commit suggestion で適用できる
+`sample_app/main.py` には意図的な format 崩れがあります。PR では suggestion として付き、Commit suggestion で適用できます。
