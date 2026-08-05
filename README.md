@@ -8,14 +8,20 @@ Ruff + reviewdog の CI 確認用サンプルです。
 poetry install --only dev
 ```
 
-## ローカルで Lint / Format 確認
+Cursor / VS Code では拡張機能 **Ruff** の利用を推奨します。
+
+## ローカル確認
 
 ```bash
 poetry run ruff check .
 poetry run ruff format --check .
 ```
 
-`sample_app/main.py` には意図的な違反が入っています。PR を開けると:
+## CI（pull_request）
 
-- **Ruff Lint** … 行コメントで指摘
-- **Ruff Format** … 差分が suggestion として付き、Commit suggestion で適用できる
+| Workflow | 内容 |
+|---|---|
+| `lint.yml` | `ruff check` の指摘を PR 行コメントで投稿（fail しない） |
+| `format.yml` | `ruff format` の差分を PR suggestion で投稿 |
+
+`sample_app/main.py` には意図的な Lint / Format 違反があります。
