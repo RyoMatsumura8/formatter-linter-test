@@ -1,5 +1,6 @@
-# Ruff Format チェック
-# PR 上で format 差分を suggestionとして投稿する
+# Format チェック
+# - Python: Ruff format 差分を suggestion で投稿
+# - Terraform: terraform fmt 差分を suggestion で投稿
 name: Format
 
 on: pull_request
@@ -9,7 +10,7 @@ permissions:
   pull-requests: write
 
 jobs:
-  format:
+  python:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,4 +28,20 @@ jobs:
         uses: reviewdog/action-suggester@v1
         with:
           tool_name: ruff-format
+          level: warning
+
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: terraform fmt
+        run: terraform fmt -recursive
+
+      # 整形差分を PR の suggestion として出す
+      - name: Suggest format fixes
+        uses: reviewdog/action-suggester@v1
+        with:
+          tool_name: terraform-fmt
           level: warning

@@ -1,5 +1,6 @@
-# Ruff Lint チェック
-# PR 上で指摘を行コメントとして投稿する
+# Lint チェック
+# - Python: Ruff の指摘を PR 行コメントで投稿
+# - Terraform: TFLint の指摘を PR 行コメントで投稿
 name: Lint
 
 on: pull_request
@@ -9,7 +10,7 @@ permissions:
   pull-requests: write
 
 jobs:
-  lint:
+  python:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,3 +30,20 @@ jobs:
                 -level=warning -fail-level=none
         env:
           REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # TFLint の結果を reviewdog 経由で PR 行コメントにする
+      - name: TFLint
+        uses: reviewdog/action-tflint@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          reporter: github-pr-review
+          filter_mode: file
+          level: warning
+          fail_level: none
+          tflint_init: true
+          working_directory: terraform
