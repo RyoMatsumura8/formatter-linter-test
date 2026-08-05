@@ -27,8 +27,8 @@ jobs:
                 | select(.fix == null or .fix.applicability == "unsafe")
                 | "\(.filename | sub($root; "")):\(.location.row):\(.location.column): \(.code) \(.message)"
               ' \
-            | reviewdog -efm="%f:%l:%c: %m" -name="ruff" \
-                -reporter=github-pr-review -filter-mode=nofilter \
+            | reviewdog -efm="%f:%l:%c: %m" -name="ruff-lint" \
+                -reporter=github-pr-review -filter-mode=file \
                 -level=warning -fail-level=none
         env:
           REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
