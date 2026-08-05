@@ -32,4 +32,4 @@ terraform fmt -check -recursive
 
 意図的な違反:
 - `sample_app/main.py` … Python Lint / Format
-- `terraform/main.tf` … TFLint / fmt
+- `terraform/main.tf` … TFLint / fmt（設定は `terraform/.tflint.hcl`）
